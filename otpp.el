@@ -5,7 +5,7 @@
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; URL: https://github.com/abougouffa/one-tab-per-project
 ;; Created: July 07, 2024
-;; Modified: August 13, 2026
+;; Modified: November 22, 2026
 ;; Version: 3.7.0
 ;; Package-Requires: ((emacs "28.1") (compat "29.1"))
 ;; Keywords: convenience
@@ -754,7 +754,7 @@ Calls ORIG-FN based on ARGS."
 
 (defun otpp--bury-on-kill-buffer-in-multiple-tabs-a (fn &optional buffer)
   "Advise `kill-buffer' FN to burry BUFFER when it is visible in other tabs."
-  (if-let* ((tabs (and (not (called-interactively-p)) ; when explicitly killing the current buffer, just obey
+  (if-let* ((tabs (and (not (called-interactively-p 'interactive)) ; when explicitly killing the current buffer, just obey
                        (or (null buffer) (eq (get-buffer buffer) (current-buffer)))
                        otpp-bury-on-kill-buffer-when-multiple-tabs
                        (tab-bar-get-buffer-tab buffer t t t))))
